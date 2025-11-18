@@ -1,0 +1,93 @@
+/*
+  Chat-style callouts for Obsidian
+
+  original "Label callout" snippet by Lunairee (Obsidian Discord)
+  modified for User / Assistant chat logs
+*/
+
+/* ベース：metadata に chatlog を含む callout を2カラムに */
+.callout[data-callout-metadata~="chatlog"] {
+  --block-spacing: 0.9rem;
+  --speaker-block-width: 10%;
+  margin: 0.3rem 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: var(--speaker-block-width) calc(100% - var(--speaker-block-width));
+  background-color: var(--background-primary);
+  border: none;
+}
+
+/* 左側ラベル部 */
+.callout[data-callout-metadata~="chatlog"] .callout-title {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  height: 100%;
+  text-align: right;
+  border-right: 1.0px solid var(--background-modifier-border);
+  padding-right: var(--block-spacing);
+  margin-top: 0;
+  padding-top: 0.15rem;
+}
+
+/* デフォルトの callout アイコンは隠す */
+.callout[data-callout-metadata~="chatlog"] > .callout-title > .callout-icon {
+  display: none;
+}
+
+/* ラベルテキスト（🤖 Assistant / 👤 User など） */
+.callout[data-callout-metadata~="chatlog"] .callout-title-inner {
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  line-height: 1.3;
+  text-align: center;
+  white-space: normal;
+}
+
+/* 右側の本文（吹き出し） */
+.callout[data-callout-metadata~="chatlog"] > .callout-content {
+  margin-top: 0.4rem;
+  padding: 0.6em 1em;
+  margin-left: 0.5rem; /* 左の縦線との距離 */
+  border-radius: 10px;
+  backdrop-filter: blur(2px);
+}
+
+/* 段落の余白調整 */
+.callout[data-callout-metadata~="chatlog"] > .callout-content > p:first-child {
+  margin-top: 0;
+}
+.callout[data-callout-metadata~="chatlog"] > .callout-content > p:last-child {
+  margin-bottom: 0;
+}
+
+/* Assistant 側（青系背景） */
+.callout[data-callout-metadata~="assistant"][data-callout-metadata~="chatlog"] > .callout-content {
+  background: rgba(122, 162, 247, 0.14);
+}
+
+
+.callout[data-callout-metadata~="assistant"][data-callout-metadata~="chatlog"] .callout-title {
+  border-right-color: #7aa2f7;
+}
+
+/* Assistant のラベル文字色 */
+.callout[data-callout-metadata~="assistant"][data-callout-metadata~="chatlog"] .callout-title-inner {
+  color: #7aa2f7;
+}
+
+/* User 側（ローズグレー系背景） */
+.callout[data-callout-metadata~="user"][data-callout-metadata~="chatlog"] > .callout-content {
+  background: rgba(193, 112, 120, 0.14);
+}
+
+
+.callout[data-callout-metadata~="user"][data-callout-metadata~="chatlog"] .callout-title {
+  border-right-color: #c17078;
+}
+
+/* User のラベル文字色 */
+.callout[data-callout-metadata~="user"][data-callout-metadata~="chatlog"] .callout-title-inner {
+  color: #c17078;
+}
