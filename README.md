@@ -24,3 +24,12 @@ This is how the chat-style callouts look inside Obsidian.
 > This is a User message.
 
 You can replace the icon (🤖 / 👤) or label text in the callout title with anything you like.
+
+
+
+
+
+
+This snippet is loosely based on the "Label callout" CSS by Lunairee (Obsidian Discord).
+(Original snippet: https://github.com/r-u-s-h-i-k-e-s-h/Obsidian-CSS-Snippets/blob/Collection/Snippets/Callout%20styling%20-%20Label%20callout.md)
+
